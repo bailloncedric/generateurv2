@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tunnel de Vente & Persuasion (Complet)</title>
+    <!-- Chargement de Tailwind CSS pour un style moderne et réactif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuration de la police Inter -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            scroll-behavior: smooth;
+        }
+        .form-card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        /* Style pour le bouton de retour */
+        .back-button {
+            cursor: pointer;
+        }
+        /* Style spécifique pour la prévisualisation de la page de vente */
+        #sales-page-preview {
+            border: 1px solid #e2e8f0;
+            min-height: 500px;
+            overflow-y: auto; /* Permet le défilement dans la prévisualisation */
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-extrabold text-indigo-600">
+                    FunnelPro
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <button onclick="showPage('main-page')" class="text-gray-600 hover:text-indigo-600 font-medium transition duration-150">Accueil</button>
+                    <button onclick="showPage('generator-tool', true)" class="text-gray-600 hover:text-indigo-600 font-medium transition duration-150">Générateur AIDA</button>
+                    <button onclick="showPage('sales-page-generator', true)" class="text-white bg-green-600 py-1 px-4 rounded-full hover:bg-green-700 transition duration-150">Générateur Page Vente</button>
+                </nav>
+                <button class="md:hidden text-gray-600 focus:outline-none">
+                    <!-- Icone de menu -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ************************************ -->
+    <!-- SECTION 1: PAGE PRINCIPALE (Accueil) -->
+    <!-- ************************************ -->
+
+    <div id="main-page" class="page-content">
+
+        <!-- Section Introduction -->
+        <section class="bg-white py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-4 leading-tight">
+                    Maîtrisez le <span class="text-indigo-600">Tunnel de Vente</span> et la <span class="text-indigo-600">Persuasion</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    Le guide essentiel pour convertir les visiteurs en clients fidèles grâce aux leviers psychologiques prouvés.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button onclick="showPage('generator-tool', true)" class="bg-indigo-600 text-white font-semibold py-3 px-8 rounded-xl shadow-xl hover:bg-indigo-700 transition duration-300 transform hover:scale-105">
+                        Tester le Générateur AIDA
+                    </button>
+                    <button onclick="showPage('sales-page-generator', true)" class="bg-green-600 text-white font-semibold py-3 px-8 rounded-xl shadow-xl hover:bg-green-700 transition duration-300 transform hover:scale-105">
+                        Générer une Page de Vente
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ancienne Section Lead Magnet (Formulaire de capture d'e-mails) - SUPPRIMÉE -->
+        
+        <!-- Section Explications du Tunnel de Vente -->
+        <section id="tunnel-explications" class="py-16 md:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-gray-900 text-center mb-12">
+                    Les 4 Étapes du Tunnel de Vente (AIDA)
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Étape 1: Conscience -->
+                    <div class="bg-indigo-50 p-6 rounded-2xl text-center border-b-4 border-indigo-600 transition duration-300 hover:shadow-xl">
+                        <svg class="w-10 h-10 mx-auto text-indigo-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <h3 class="text-xl font-bold text-indigo-800 mb-2">1. Conscience (Attention)</h3>
+                        <p class="text-gray-600 text-sm">Le prospect découvre son problème ou votre solution. L'objectif est d'attirer l'attention.</p>
+                    </div>
+                    <!-- Étape 2: Intérêt -->
+                    <div class="bg-green-50 p-6 rounded-2xl text-center border-b-4 border-green-600 transition duration-300 hover:shadow-xl">
+                        <svg class="w-10 h-10 mx-auto text-green-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2m-4 0V3m0 2v2m0 12v-2"></path></svg>
+                        <h3 class="text-xl font-bold text-green-800 mb-2">2. Intérêt</h3>
+                        <p class="text-gray-600 text-sm">Le prospect s'informe activement sur votre offre, ses caractéristiques et ses bénéfices.</p>
+                    </div>
+                    <!-- Étape 3: Désir -->
+                    <div class="bg-yellow-50 p-6 rounded-2xl text-center border-b-4 border-yellow-600 transition duration-300 hover:shadow-xl">
+                        <svg class="w-10 h-10 mx-auto text-yellow-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <h3 class="text-xl font-bold text-yellow-800 mb-2">3. Désir</h3>
+                        <p class="text-gray-600 text-sm">L'offre devient émotionnellement pertinente. Le prospect veut améliorer sa vie grâce à elle.</p>
+                    </div>
+                    <!-- Étape 4: Action -->
+                    <div class="bg-red-50 p-6 rounded-2xl text-center border-b-4 border-red-600 transition duration-300 hover:shadow-xl">
+                        <svg class="w-10 h-10 mx-auto text-red-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
+                        <h3 class="text-xl font-bold text-red-800 mb-2">4. Action</h3>
+                        <p class="text-gray-600 text-sm">Le prospect passe à l'achat, s'inscrit, ou effectue l'action finale souhaitée.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6 Principes de Persuasion -->
+        <section id="persuasion" class="py-16 md:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-gray-900 text-center mb-12">
+                    Les 6 Principes de Persuasion de Cialdini
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Principe 1: Réciprocité -->
+                    <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-indigo-500 hover:shadow-md transition duration-300">
+                        <h3 class="text-xl font-bold text-indigo-700 mb-2">1. Réciprocité</h3>
+                        <p class="text-gray-600 text-sm">Offrez une valeur gratuite (ebook, consultation) avant de demander quelque chose en retour. Les gens se sentent obligés de rendre un service.</p>
+                    </div>
+
+                    <!-- Principe 2: Engagement et Cohérence -->
+                    <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-green-500 hover:shadow-md transition duration-300">
+                        <h3 class="text-xl font-bold text-green-700 mb-2">2. Engagement & Cohérence</h3>
+                        <p class="text-gray-600 text-sm">Commencez par de petites demandes (inscription newsletter). Le prospect sera plus enclin à accepter une plus grande demande (achat) pour rester cohérent.</p>
+                    </div>
+                    
+                    <!-- Principe 3: Preuve Sociale -->
+                    <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-yellow-500 hover:shadow-md transition duration-300">
+                        <h3 class="text-xl font-bold text-yellow-700 mb-2">3. Preuve Sociale</h3>
+                        <p class="text-gray-600 text-sm">Mettez en avant les avis clients, les témoignages, et le nombre d'utilisateurs. Si d'autres l'achètent, c'est que c'est une bonne idée.</p>
+                    </div>
+                    
+                    <!-- Principe 4: Autorité -->
+                    <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-red-500 hover:shadow-md transition duration-300">
+                        <h3 class="text-xl font-bold text-red-700 mb-2">4. Autorité</h3>
+                        <p class="text-gray-600 text-sm">Utilisez l'expertise, les certifications, et les références pour établir la crédibilité. Les gens font confiance aux experts.</p>
+                    </div>
+                    
+                    <!-- Principe 5: Sympathie -->
+                    <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-purple-500 hover:shadow-md transition duration-300">
+                        <h3 class="text-xl font-bold text-purple-700 mb-2">5. Sympathie</h3>
+                        <p class="text-gray-600 text-sm">Les gens disent plus facilement "oui" aux personnes qu'ils aiment. Montrez une personnalité, trouvez des points communs avec votre audience.</p>
+                    </div>
+                    
+                    <!-- Principe 6: Rareté -->
+                    <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-orange-500 hover:shadow-md transition duration-300">
+                        <h3 class="text-xl font-bold text-orange-700 mb-2">6. Rareté</h3>
+                        <p class="text-gray-600 text-sm">Limitez la quantité ou le temps de l'offre (compte à rebours). La peur de manquer quelque chose (FOMO) est un puissant moteur d'action.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-white py-8 mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+                <p>&copy; 2025 FunnelPro. Tous droits réservés. | Mentions Légales</p>
+                <p class="mt-2 text-gray-400">Développé avec passion pour le marketing et la persuasion.</p>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- ************************************ -->
+    <!-- SECTION 2: GÉNÉRATEUR DE TUNNEL (AIDA) -->
+    <!-- ************************************ -->
+
+    <div id="generator-tool" class="page-content hidden">
+
+        <!-- Header pour la page du générateur AIDA -->
+        <header class="bg-white shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                
+                <!-- BOUTON DE RETOUR UTILISANT showPage() -->
+                <button 
+                    class="back-button text-xl font-bold text-indigo-700 hover:text-indigo-900 transition duration-150"
+                    onclick="showPage('main-page')" 
+                >
+                    &#8592; Retour à l'accueil
+                </button>
+                
+                <h1 class="text-xl font-semibold text-gray-700 hidden sm:block">
+                    Outil de Conception AIDA (Structure du Tunnel)
+                </h1>
+            </div>
+        </header>
+
+        <!-- Contenu Principal du Générateur -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-4">
+                    Générateur de Structure AIDA
+                </h2>
+                <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+                    Remplissez les éléments clés pour générer la structure de votre tunnel AIDA.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+                <!-- Colonne 1: Formulaire d'Entrée (Inputs) -->
+                <div class="lg:col-span-1 bg-white p-6 md:p-8 rounded-2xl shadow-xl form-card h-fit sticky top-20">
+                    <h3 class="text-2xl font-bold text-indigo-700 mb-6">Vos Éléments Clés</h3>
+                    
+                    <form id="aida-form" class="space-y-4">
+                        
+                        <div class="border-l-4 border-indigo-400 pl-3">
+                            <label for="probleme" class="block text-sm font-medium text-gray-700">Le Problème (Conscience)</label>
+                            <textarea id="probleme" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-indigo-500 focus:ring-indigo-500" placeholder="Ex: Votre équipe marketing perd des heures..."></textarea>
+                        </div>
+
+                        <div class="border-l-4 border-green-400 pl-3">
+                            <label for="benefices" class="block text-sm font-medium text-gray-700">Les Bénéfices (Intérêt)</label>
+                            <textarea id="benefices" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-green-500 focus:ring-green-500" placeholder="Ex: Gagner 10h/semaine, réduire les erreurs de 90%."></textarea>
+                        </div>
+
+                        <div class="border-l-4 border-green-400 pl-3">
+                            <label for="caracteristiques" class="block text-sm font-medium text-gray-700">Les Caractéristiques (Intérêt)</label>
+                            <textarea id="caracteristiques" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-green-500 focus:ring-green-500" placeholder="Ex: Logiciel basé sur l'IA, interface drag-and-drop, intégration Zapier."></textarea>
+                        </div>
+
+                        <div class="border-l-4 border-yellow-400 pl-3">
+                            <label for="besoinUrgent" class="block text-sm font-medium text-gray-700">Le Besoin Urgent (Désir)</label>
+                            <textarea id="besoinUrgent" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-yellow-500 focus:ring-yellow-500" placeholder="Ex: L'offre se termine dans 48h, les concurrents passent à l'automatisation."></textarea>
+                        </div>
+                        
+                        <div class="border-l-4 border-yellow-400 pl-3">
+                            <label for="ameliorationVie" class="block text-sm font-medium text-gray-700">L'Amélioration de la Vie du Prospect (Désir)</label>
+                            <textarea id="ameliorationVie" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-yellow-500 focus:ring-yellow-500" placeholder="Ex: Plus de temps pour la stratégie, moins de stress, reconnaissance de la direction."></textarea>
+                        </div>
+
+                        <div class="border-l-4 border-red-400 pl-3">
+                            <label for="cta" class="block text-sm font-medium text-gray-700">Le Call to Action (Action)</label>
+                            <input type="text" id="cta" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-red-500 focus:ring-red-500" placeholder="Ex: Cliquez ici pour réclamer votre réduction de 20% maintenant." />
+                        </div>
+
+                        <button type="submit" id="generate-button" class="w-full mt-6 bg-indigo-600 text-white font-semibold py-3 px-4 rounded-xl shadow-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-[1.01]">
+                            Générer le Tunnel de Vente (AIDA)
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Colonne 2 & 3: Affichage du Tunnel Généré (Output) -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl form-card">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6 border-b pb-3">Structure AIDA Générée</h3>
+                        
+                        <div id="output-container" class="space-y-8">
+                            <p class="text-center text-gray-500 italic py-10">
+                                Le générateur de structure AIDA (Attention, Intérêt, Désir, Action) apparaît ici avec un exemple pré-rempli.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- ************************************ -->
+    <!-- SECTION 3: GÉNÉRATEUR DE PAGE DE VENTE -->
+    <!-- ************************************ -->
+
+    <div id="sales-page-generator" class="page-content hidden">
+
+        <!-- Header pour la page du générateur de page de vente -->
+        <header class="bg-white shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                
+                <!-- BOUTON DE RETOUR UTILISANT showPage() -->
+                <button 
+                    class="back-button text-xl font-bold text-green-700 hover:text-green-900 transition duration-150"
+                    onclick="showPage('main-page')" 
+                >
+                    &#8592; Retour à l'accueil
+                </button>
+                
+                <h1 class="text-xl font-semibold text-gray-700 hidden sm:block">
+                    Générateur de Page de Vente (HTML/Tailwind)
+                </h1>
+            </div>
+        </header>
+
+        <!-- Contenu Principal du Générateur de Page de Vente -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-4">
+                    Générez une Page de Vente Complète
+                </h2>
+                <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+                    Utilisez les mêmes données AIDA pour créer un aperçu de page de vente en HTML (visuel).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+                <!-- Colonne 1: Formulaire d'Entrée (Inputs) - Réutilise l'ID du formulaire AIDA pour la cohérence -->
+                <div class="lg:col-span-1 bg-white p-6 md:p-8 rounded-2xl shadow-xl form-card h-fit sticky top-20">
+                    <h3 class="text-2xl font-bold text-green-700 mb-6">Contenu de la Page</h3>
+                    
+                    <!-- ATTENTION : Nous réutilisons les mêmes champs de formulaire que le générateur AIDA, mais avec des ID différents pour cette page -->
+                    <form id="sales-page-form" class="space-y-4"> 
+                        
+                        <div class="border-l-4 border-indigo-400 pl-3">
+                            <label for="sp_probleme" class="block text-sm font-medium text-gray-700">Le Problème / Titre (Attention)</label>
+                            <textarea id="sp_probleme" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-indigo-500 focus:ring-indigo-500" placeholder="Ex: Votre équipe marketing perd des heures..."></textarea>
+                        </div>
+
+                        <div class="border-l-4 border-green-400 pl-3">
+                            <label for="sp_benefices" class="block text-sm font-medium text-gray-700">Les Bénéfices (Intérêt)</label>
+                            <textarea id="sp_benefices" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-green-500 focus:ring-green-500" placeholder="Ex: Gagner 10h/semaine, réduire les erreurs de 90%. (Séparez chaque bénéfice par un saut de ligne)"></textarea>
+                        </div>
+
+                        <div class="border-l-4 border-yellow-400 pl-3">
+                            <label for="sp_caracteristiques" class="block text-sm font-medium text-gray-700">Les Caractéristiques (Intérêt / Preuve)</label>
+                            <textarea id="sp_caracteristiques" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-yellow-500 focus:ring-yellow-500" placeholder="Ex: Logiciel basé sur l'IA, interface drag-and-drop, intégration Zapier. (Séparez chaque caractéristique par un saut de ligne)"></textarea>
+                        </div>
+
+                        <div class="border-l-4 border-red-400 pl-3">
+                            <label for="sp_cta" class="block text-sm font-medium text-gray-700">Le Call to Action (Action)</label>
+                            <input type="text" id="sp_cta" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-red-500 focus:ring-red-500" placeholder="Ex: Cliquez ici pour réclamer votre réduction de 20% maintenant." />
+                        </div>
+                        
+                        <div class="border-l-4 border-purple-400 pl-3">
+                            <label for="sp_prix" class="block text-sm font-medium text-gray-700">Prix de l'Offre (Optionnel)</label>
+                            <input type="text" id="sp_prix" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-purple-500 focus:ring-purple-500" placeholder="Ex: 497 € (au lieu de 997 €)" />
+                        </div>
+
+                        <button type="submit" id="generate-sales-page-button" class="w-full mt-6 bg-green-600 text-white font-semibold py-3 px-4 rounded-xl shadow-lg hover:bg-green-700 transition duration-300 transform hover:scale-[1.01]">
+                            Générer la Page de Vente
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Colonne 2 & 3: Affichage de la Page de Vente (Output) -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl form-card">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6 border-b pb-3">Aperçu de la Page de Vente (HTML)</h3>
+                        
+                        <div id="sales-page-preview" class="rounded-lg">
+                            <div class="text-center text-gray-500 italic py-10">
+                                Remplissez le formulaire à gauche et cliquez sur "Générer la Page de Vente" pour voir l'aperçu HTML de votre page de vente ici.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- JavaScript Global et Logique des Générateurs -->
+    <script>
+        // DONNÉES D'EXEMPLE POUR LA SIMULATION (Masterclass)
+        const exampleData = {
+            probleme: "Votre équipe marketing perd-elle des heures chaque semaine à gérer des feuilles de calcul et des campagnes manuellement ?",
+            benefices: "Économisez 8 heures de travail par semaine\nRéduisez les erreurs de 95%\nAugmentez votre taux de conversion de 15%.",
+            caracteristiques: "Plateforme de Marketing Automation basée sur l'IA\nSegmentation automatique des listes\nTableau de bord de performance en temps réel.",
+            besoinUrgent: "L'offre de lancement avec 50% de réduction se termine dans 72 heures. Les premiers inscrits reçoivent une heure de coaching gratuit.",
+            ameliorationVie: "Plus de stress lié aux tâches répétitives ! Concentrez-vous sur la stratégie, gagnez en reconnaissance, et quittez le bureau à l'heure.",
+            cta: "Cliquez ici pour obtenir votre démo gratuite et débloquer la réduction de 50% avant qu'il ne soit trop tard !",
+            prix: "497 € (au lieu de 997 €)", // Prix ajouté pour la page de vente
+        };
+
+        // Fonction pour gérer l'affichage des pages (la solution au problème de navigation)
+        function showPage(pageId, loadExample = false) {
+            document.getElementById('main-page').classList.add('hidden');
+            document.getElementById('generator-tool').classList.add('hidden');
+            document.getElementById('sales-page-generator').classList.add('hidden'); // Masquer le nouveau générateur
+            
+            document.getElementById(pageId).classList.remove('hidden');
+            window.scrollTo(0, 0); // Revenir en haut de la page lors du changement de vue
+
+            // Si on va sur l'un des générateurs, on remplit l'exemple
+            if (pageId === 'generator-tool' && loadExample) {
+                fillAidaExample();
+            } else if (pageId === 'sales-page-generator' && loadExample) {
+                fillSalesPageExample();
+            }
+        }
+        
+        // ******************************************************************
+        // LOGIQUE COMMUNE POUR LE GÉNÉRATEUR AIDA (Structure de Tunnel)
+        // ******************************************************************
+
+        function fillAidaExample() {
+            document.getElementById('probleme').value = exampleData.probleme;
+            document.getElementById('benefices').value = exampleData.benefices;
+            document.getElementById('caracteristiques').value = exampleData.caracteristiques;
+            document.getElementById('besoinUrgent').value = exampleData.besoinUrgent;
+            document.getElementById('ameliorationVie').value = exampleData.ameliorationVie;
+            document.getElementById('cta').value = exampleData.cta;
+            
+            // Générer immédiatement l'affichage pour voir le résultat
+            generateTunnel({
+                probleme: exampleData.probleme,
+                benefices: exampleData.benefices,
+                caracteristiques: exampleData.caracteristiques,
+                besoinUrgent: exampleData.besoinUrgent,
+                ameliorationVie: exampleData.ameliorationVie,
+                cta: exampleData.cta,
+            }); 
+        }
+
+        // Fonction réutilisable pour générer et afficher le contenu du tunnel AIDA
+        function generateTunnel(data) {
+            const outputContainer = document.getElementById('output-container');
+            
+            outputContainer.innerHTML = `
+                <div class="space-y-6">
+                    <!-- Étape 1: CONSCIENCE (ATTENTION) -->
+                    <div class="border-l-4 border-indigo-600 pl-4 py-2 bg-indigo-50 rounded-lg">
+                        <h4 class="text-xl font-extrabold text-indigo-700 mb-2">1. CONSCIENCE (Attention)</h4>
+                        <p class="text-gray-700 font-semibold">Le Problème :</p>
+                        <p class="text-gray-600 italic">${data.probleme || 'Non spécifié.'}</p>
+                        <p class="text-sm mt-3 text-indigo-500">
+                            💡 Objectif : Interpeller le prospect. Utilisez un titre choc ou une statistique pertinente.
+                        </p>
+                    </div>
+
+                    <!-- Étape 2: INTÉRÊT (INTEREST) -->
+                    <div class="border-l-4 border-green-600 pl-4 py-2 bg-green-50 rounded-lg">
+                        <h4 class="text-xl font-extrabold text-green-700 mb-2">2. INTÉRÊT (Interest)</h4>
+                        <p class="text-gray-700 font-semibold">Les Bénéfices Clés :</p>
+                        <p class="text-gray-600 italic">${data.benefices.replace(/\n/g, '<br>') || 'Non spécifié.'}</p>
+                        <p class="text-gray-700 font-semibold mt-3">Les Caractéristiques :</p>
+                        <p class="text-gray-600 italic">${data.caracteristiques.replace(/\n/g, '<br>') || 'Non spécifié.'}</p>
+                        <p class="text-sm mt-3 text-green-500">
+                            💡 Objectif : Montrer COMMENT votre produit résout le problème (caractéristiques) et POURQUOI cela compte (bénéfices).
+                        </p>
+                    </div>
+
+                    <!-- Étape 3: DÉSIR (DESIRE) -->
+                    <div class="border-l-4 border-yellow-600 pl-4 py-2 bg-yellow-50 rounded-lg">
+                        <h4 class="text-xl font-extrabold text-yellow-700 mb-2">3. DÉSIR (Desire)</h4>
+                        <p class="text-gray-700 font-semibold">L'Amélioration de la Vie :</p>
+                        <p class="text-gray-600 italic">${data.ameliorationVie || 'Non spécifié.'}</p>
+                        <p class="text-gray-700 font-semibold mt-3">Le Facteur Urgent / Rareté :</p>
+                        <p class="text-gray-600 italic">${data.besoinUrgent || 'Non spécifié.'}</p>
+                        <p class="text-sm mt-3 text-yellow-500">
+                            💡 Objectif : Vendre la vision future (l'amélioration de la vie) et ajouter de la pression positive (rareté/urgence).
+                        </p>
+                    </div>
+
+                    <!-- Étape 4: ACTION (ACTION) -->
+                    <div class="border-l-4 border-red-600 pl-4 py-2 bg-red-50 rounded-lg">
+                        <h4 class="text-xl font-extrabold text-red-700 mb-2">4. ACTION (Action)</h4>
+                        <p class="text-gray-700 font-semibold">Le Call to Action :</p>
+                        <p class="text-gray-600 italic">${data.cta || 'Non spécifié.'}</p>
+                        <p class="text-sm mt-3 text-red-500">
+                            💡 Objectif : Être ultra-spécifique. Utilisez des verbes d'action et rappelez l'urgence/le bénéfice.
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Listener pour le formulaire AIDA
+        document.getElementById('aida-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                probleme: document.getElementById('probleme').value,
+                benefices: document.getElementById('benefices').value,
+                caracteristiques: document.getElementById('caracteristiques').value,
+                besoinUrgent: document.getElementById('besoinUrgent').value,
+                ameliorationVie: document.getElementById('ameliorationVie').value,
+                cta: document.getElementById('cta').value,
+            };
+            generateTunnel(data);
+        });
+
+        // ******************************************************************
+        // LOGIQUE POUR LE GÉNÉRATEUR DE PAGE DE VENTE (Visualisation HTML)
+        // ******************************************************************
+
+        // Fonction pour remplir le formulaire de page de vente avec l'exemple
+        function fillSalesPageExample() {
+            document.getElementById('sp_probleme').value = exampleData.probleme;
+            document.getElementById('sp_benefices').value = exampleData.benefices;
+            document.getElementById('sp_caracteristiques').value = exampleData.caracteristiques;
+            document.getElementById('sp_cta').value = exampleData.cta;
+            document.getElementById('sp_prix').value = exampleData.prix;
+
+            // Générer immédiatement l'affichage pour voir le résultat
+            generateSalesPage({
+                probleme: exampleData.probleme,
+                benefices: exampleData.benefices,
+                caracteristiques: exampleData.caracteristiques,
+                cta: exampleData.cta,
+                prix: exampleData.prix
+            });
+        }
+
+        // Fonction pour générer la page de vente HTML
+        function generateSalesPage(data) {
+            const previewContainer = document.getElementById('sales-page-preview');
+            
+            // Séparer les entrées multilignes en listes pour une meilleure présentation
+            const beneficesList = data.benefices.split(/[\r\n]+/).filter(line => line.trim() !== '');
+            const caracteristiquesList = data.caracteristiques.split(/[\r\n]+/).filter(line => line.trim() !== '');
+
+            const salesPageHtml = `
+                <div class="p-6 md:p-10 space-y-10">
+                    <!-- TITRE D'ACCROCHE (ATTENTION) -->
+                    <section class="text-center space-y-4">
+                        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">
+                            ${data.probleme || 'DÉCOUVREZ COMMENT... (Titre Manquant)'}
+                        </h1>
+                        <p class="text-xl text-green-600 font-bold max-w-4xl mx-auto">
+                            La seule solution pour ${beneficesList.length > 0 ? beneficesList[0] : 'atteindre vos objectifs rapidement et sans effort.'}
+                        </p>
+                        <button class="bg-red-600 text-white font-extrabold py-4 px-10 rounded-xl shadow-2xl hover:bg-red-700 transition duration-300 transform hover:scale-105 mt-6">
+                            ${data.cta || 'PASSER À L\'ACTION MAINTENANT'}
+                        </button>
+                        <p class="text-sm text-gray-500 mt-2">${data.prix ? `Offre spéciale : ${data.prix}` : ''}</p>
+                    </section>
+
+                    <!-- BÉNÉFICES (INTÉRÊT) -->
+                    <hr class="border-indigo-100">
+                    <section class="space-y-6">
+                        <h2 class="text-3xl font-bold text-indigo-700 text-center">Ce que vous allez concrètement obtenir :</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            ${beneficesList.map(b => `
+                                <div class="flex items-start space-x-3 p-4 bg-indigo-50 rounded-xl border-l-4 border-indigo-500">
+                                    <svg class="w-6 h-6 text-indigo-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    <p class="text-gray-700 font-medium">${b.trim()}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <!-- CARACTÉRISTIQUES / Preuve -->
+                    <hr class="border-green-100">
+                    <section class="space-y-6">
+                        <h2 class="text-3xl font-bold text-green-700 text-center">Comment ça fonctionne ? (Les Caractéristiques)</h2>
+                        <ul class="space-y-4 max-w-3xl mx-auto">
+                            ${caracteristiquesList.map(c => `
+                                <li class="flex items-center space-x-3 p-3 bg-white border-b border-green-200 rounded-md shadow-sm">
+                                    <span class="text-2xl text-green-500 font-extrabold pr-2">&#10003;</span>
+                                    <p class="text-gray-700">${c.trim()}</p>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </section>
+
+                    <!-- CALL TO ACTION RAPPEL (ACTION) -->
+                    <hr class="border-red-100">
+                    <section class="bg-red-50 p-8 rounded-xl text-center space-y-4 border-2 border-red-300">
+                        <h3 class="text-3xl font-extrabold text-red-700">Prêt à Transformer Vos Résultats ?</h3>
+                        <p class="text-xl text-gray-700 font-medium">Ne manquez pas cette chance unique : ${data.cta || 'Cliquez ci-dessous !'}</p>
+                        <button class="bg-red-600 text-white font-extrabold py-4 px-10 rounded-xl shadow-2xl hover:bg-red-700 transition duration-300 transform hover:scale-105">
+                            ${data.cta || 'JE COMMENCE MAINTENANT'}
+                        </button>
+                        <p class="text-sm text-gray-500 mt-2">${data.prix ? `Prix spécial garanti : ${data.prix}` : 'Offre limitée dans le temps.'}</p>
+                    </section>
+                </div>
+            `;
+
+            previewContainer.innerHTML = salesPageHtml;
+        }
+
+        // Listener pour le formulaire de page de vente
+        document.getElementById('sales-page-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                probleme: document.getElementById('sp_probleme').value,
+                benefices: document.getElementById('sp_benefices').value,
+                caracteristiques: document.getElementById('sp_caracteristiques').value,
+                cta: document.getElementById('sp_cta').value,
+                prix: document.getElementById('sp_prix').value,
+            };
+            generateSalesPage(data);
+        });
+
+        // ******************************************************************
+        // LOGIQUE SIMULÉE POUR LE FORMULAIRE DE CAPTURE (Lead Magnet)
+        // La logique JavaScript associée a été retirée car elle n'est plus utilisée.
+        // ******************************************************************
+        
+        // Initialiser l'affichage sur la page principale au chargement
+        window.onload = () => {
+             // S'assurer que les formulaires d'exemple sont remplis et affichés lors du premier passage
+             fillAidaExample(); 
+             fillSalesPageExample(); 
+             showPage('main-page'); // Afficher la page d'accueil en premier
+        };
+
+    </script>
+</body>
+</html>
