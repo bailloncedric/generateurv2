@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tunnel de Vente & Persuasion (Complet)</title>
+    <title>Tunnel de Vente & Persuasion</title>
     <!-- Chargement de Tailwind CSS pour un style moderne et réactif -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Configuration de la police Inter -->
@@ -27,7 +27,41 @@
             min-height: 500px;
             overflow-y: auto; /* Permet le défilement dans la prévisualisation */
             background-color: #ffffff;
+            /* Le prévisualiseur de page de vente est maintenant dans une carte à lui seul */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            
+            /* CENTRER ET LIMITER LA LARGEUR DU CONTENU HTML */
+            /* La max-width interne garantit la lisibilité sur les très grands écrans */
+            max-width: 650px; 
+            margin-left: auto;
+            margin-right: auto;
         }
+
+        /* Styles pour la modale à haute conversion */
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-content {
+            animation: fadeInScale 0.3s ease-out;
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        /* Effet de brillance pour l'input de brainstorming */
+        #brainstorm-target:focus {
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.2);
+            border-color: #4f46e5;
+        }
+        
+        /* MODIFICATION CRUCIALE: Pour le flux vertical, nous n'avons plus de grille interne 1fr 1fr */
+        /* Nous laissons le conteneur prendre toute la largeur disponible pour les deux blocs AIDA et Preview */
+        .grid-output {
+            grid-template-columns: 1fr; /* Force la disposition en une seule colonne (verticale) */
+            gap: 24px; /* Ajout d'un espacement entre les blocs AIDA et Preview */
+        }
+
     </style>
 </head>
 <body class="text-gray-800">
@@ -40,9 +74,9 @@
                     FunnelPro
                 </div>
                 <nav class="hidden md:flex space-x-8">
+                    <!-- Le bouton de l'outil pointe vers la page unique du générateur fusionné -->
                     <button onclick="showPage('main-page')" class="text-gray-600 hover:text-indigo-600 font-medium transition duration-150">Accueil</button>
-                    <button onclick="showPage('generator-tool', true)" class="text-gray-600 hover:text-indigo-600 font-medium transition duration-150">Générateur AIDA</button>
-                    <button onclick="showPage('sales-page-generator', true)" class="text-white bg-green-600 py-1 px-4 rounded-full hover:bg-green-700 transition duration-150">Générateur Page Vente</button>
+                    <button onclick="setAttemptedGenerator('generator-tool'); showPage('generator-tool', true)" class="text-white bg-indigo-600 py-1 px-4 rounded-full hover:bg-indigo-700 transition duration-150">Générateur Fusionné</button>
                 </nav>
                 <button class="md:hidden text-gray-600 focus:outline-none">
                     <!-- Icone de menu -->
@@ -68,19 +102,16 @@
                     Le guide essentiel pour convertir les visiteurs en clients fidèles grâce aux leviers psychologiques prouvés.
                 </p>
                 <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-                    <button onclick="showPage('generator-tool', true)" class="bg-indigo-600 text-white font-semibold py-3 px-8 rounded-xl shadow-xl hover:bg-indigo-700 transition duration-300 transform hover:scale-105">
-                        Tester le Générateur AIDA
-                    </button>
-                    <button onclick="showPage('sales-page-generator', true)" class="bg-green-600 text-white font-semibold py-3 px-8 rounded-xl shadow-xl hover:bg-green-700 transition duration-300 transform hover:scale-105">
-                        Générer une Page de Vente
+                    <!-- Le bouton pointe vers la page unique du générateur fusionné -->
+                    <button onclick="setAttemptedGenerator('generator-tool'); showPage('generator-tool', true)" class="bg-indigo-600 text-white font-semibold py-3 px-8 rounded-xl shadow-xl hover:bg-indigo-700 transition duration-300 transform hover:scale-105">
+                        Accéder au Générateur Fusionné (AIDA + Page de Vente)
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- Ancienne Section Lead Magnet (Formulaire de capture d'e-mails) - SUPPRIMÉE -->
-        
-        <!-- Section Explications du Tunnel de Vente -->
+
+        <!-- Section Explications du Tunnel de Vente (GARDÉE POUR LA FORMATION) -->
         <section id="tunnel-explications" class="py-16 md:py-20 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <h2 class="text-4xl font-extrabold text-gray-900 text-center mb-12">
@@ -115,7 +146,7 @@
             </div>
         </section>
 
-        <!-- Section 6 Principes de Persuasion -->
+        <!-- Section 6 Principes de Persuasion (GARDÉE POUR LA FORMATION) -->
         <section id="persuasion" class="py-16 md:py-20 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <h2 class="text-4xl font-extrabold text-gray-900 text-center mb-12">
@@ -174,7 +205,7 @@
 
 
     <!-- ************************************ -->
-    <!-- SECTION 2: GÉNÉRATEUR DE TUNNEL (AIDA) -->
+    <!-- SECTION 2: GÉNÉRATEUR FUSIONNÉ (AIDA + Page de Vente) -->
     <!-- ************************************ -->
 
     <div id="generator-tool" class="page-content hidden">
@@ -192,7 +223,7 @@
                 </button>
                 
                 <h1 class="text-xl font-semibold text-gray-700 hidden sm:block">
-                    Outil de Conception AIDA (Structure du Tunnel)
+                    Outil de Tunnel de Vente Fusionné (AIDA + HTML)
                 </h1>
             </div>
         </header>
@@ -202,342 +233,803 @@
             
             <div class="text-center mb-12">
                 <h2 class="text-4xl font-extrabold text-gray-900 mb-4">
-                    Générateur de Structure AIDA
+                    Générateur Complet de Contenu et Page (AIDA & HTML)
                 </h2>
-                <p class="text-lg text-gray-500 max-w-2xl mx-auto">
-                    Remplissez les éléments clés pour générer la structure de votre tunnel AIDA.
+                <p class="text-lg text-gray-500 max-w-4xl mx-auto">
+                    Décrivez votre offre une seule fois. L'IA génère les textes persuasifs (AIDA) **ET** l'aperçu HTML de votre page de vente en une seule étape.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+            <!-- STRUCTURE DE GRILLE PRINCIPALE (Formulaire à Gauche, Résultats à Droite) -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
 
-                <!-- Colonne 1: Formulaire d'Entrée (Inputs) -->
+                <!-- Colonne 1: Formulaire d'Entrée (Inputs) - Prend 1/4 -->
                 <div class="lg:col-span-1 bg-white p-6 md:p-8 rounded-2xl shadow-xl form-card h-fit sticky top-20">
-                    <h3 class="text-2xl font-bold text-indigo-700 mb-6">Vos Éléments Clés</h3>
+                    <h3 class="text-2xl font-bold text-indigo-700 mb-6">1. Brainstorming & Stratégie (Obligatoire)</h3>
+                    
+                    <!-- SECTION DÉFINITION STRATÉGIQUE AVEC CIBLE ET PROBLÈME -->
+                    <div class="space-y-4 mb-8 p-4 bg-indigo-50 rounded-lg border border-indigo-200">
+                        
+                        <h4 class="text-md font-bold text-indigo-800 border-b pb-2 mb-2">Définition Stratégique Manuelle</h4>
+                        
+                        <!-- CHAMP CIBLE -->
+                        <div class="border-l-4 border-purple-400 pl-3">
+                            <label for="cible" class="block text-sm font-medium text-gray-700">Audience Cible (Qui ?)</label>
+                            <input type="text" id="cible" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-purple-500 focus:ring-purple-500" placeholder="Ex: Formateurs en ligne débutants ou experts" required />
+                        </div>
+                        
+                        <!-- CHAMP PROBLÈME GÉNÉRAL -->
+                        <div class="border-l-4 border-red-400 pl-3">
+                            <label for="problemeGeneral" class="block text-sm font-medium text-gray-700">Problème Général (Pourquoi ils souffrent ?)</label>
+                            <textarea id="problemeGeneral" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-red-500 focus:ring-red-500" placeholder="Ex: Ils n'arrivent pas à générer des leads qualifiés via YouTube" required></textarea>
+                        </div>
+                        
+                        <!-- INPUT DU BRAINSTORMING RAPIDE (Optionnel) -->
+                        <label for="brainstorm-target" class="block text-sm font-medium text-gray-700 font-bold pt-3 border-t border-indigo-200">Ou laissez l'IA Brainstormer pour vous (1 ligne)</label>
+                        <input type="text" id="brainstorm-target" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 transition duration-200" placeholder="Ex: Développeurs freelance qui n'arrivent pas à fixer leurs prix." />
+                        
+                        <button onclick="brainstormOffer(event)" id="brainstorm-button" class="w-full bg-indigo-500 text-white font-semibold py-2 px-4 rounded-xl shadow-md hover:bg-indigo-600 transition duration-300 flex items-center justify-center text-sm">
+                            <span id="brainstorm-button-text">Générer l'Offre de Base (Titre, Promesse, Douleur)</span>
+                            <svg id="brainstorm-loading-spinner" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                        <p id="brainstorm-error-message" class="text-red-500 text-xs mt-2 hidden">Veuillez entrer une description de cible.</p>
+                    </div>
+
+
+                    <h3 class="text-2xl font-bold text-indigo-700 mb-6">2. Détails de l'Offre (Pour l'AIDA & Page de Vente)</h3>
                     
                     <form id="aida-form" class="space-y-4">
                         
                         <div class="border-l-4 border-indigo-400 pl-3">
-                            <label for="probleme" class="block text-sm font-medium text-gray-700">Le Problème (Conscience)</label>
-                            <textarea id="probleme" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-indigo-500 focus:ring-indigo-500" placeholder="Ex: Votre équipe marketing perd des heures..."></textarea>
+                            <label for="offreTitre" class="block text-sm font-medium text-gray-700">Titre de la Formation/Offre</label>
+                            <input type="text" id="offreTitre" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-indigo-500 focus:ring-indigo-500" placeholder="Ex: Masterclass YouTube pour Formateurs" required />
                         </div>
 
-                        <div class="border-l-4 border-green-400 pl-3">
-                            <label for="benefices" class="block text-sm font-medium text-gray-700">Les Bénéfices (Intérêt)</label>
-                            <textarea id="benefices" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-green-500 focus:ring-green-500" placeholder="Ex: Gagner 10h/semaine, réduire les erreurs de 90%."></textarea>
-                        </div>
-
-                        <div class="border-l-4 border-green-400 pl-3">
-                            <label for="caracteristiques" class="block text-sm font-medium text-gray-700">Les Caractéristiques (Intérêt)</label>
-                            <textarea id="caracteristiques" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-green-500 focus:ring-green-500" placeholder="Ex: Logiciel basé sur l'IA, interface drag-and-drop, intégration Zapier."></textarea>
-                        </div>
-
-                        <div class="border-l-4 border-yellow-400 pl-3">
-                            <label for="besoinUrgent" class="block text-sm font-medium text-gray-700">Le Besoin Urgent (Désir)</label>
-                            <textarea id="besoinUrgent" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-yellow-500 focus:ring-yellow-500" placeholder="Ex: L'offre se termine dans 48h, les concurrents passent à l'automatisation."></textarea>
-                        </div>
-                        
-                        <div class="border-l-4 border-yellow-400 pl-3">
-                            <label for="ameliorationVie" class="block text-sm font-medium text-gray-700">L'Amélioration de la Vie du Prospect (Désir)</label>
-                            <textarea id="ameliorationVie" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-yellow-500 focus:ring-yellow-500" placeholder="Ex: Plus de temps pour la stratégie, moins de stress, reconnaissance de la direction."></textarea>
-                        </div>
-
-                        <div class="border-l-4 border-red-400 pl-3">
-                            <label for="cta" class="block text-sm font-medium text-gray-700">Le Call to Action (Action)</label>
-                            <input type="text" id="cta" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-red-500 focus:ring-red-500" placeholder="Ex: Cliquez ici pour réclamer votre réduction de 20% maintenant." />
-                        </div>
-
-                        <button type="submit" id="generate-button" class="w-full mt-6 bg-indigo-600 text-white font-semibold py-3 px-4 rounded-xl shadow-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-[1.01]">
-                            Générer le Tunnel de Vente (AIDA)
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Colonne 2 & 3: Affichage du Tunnel Généré (Output) -->
-                <div class="lg:col-span-2">
-                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl form-card">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-6 border-b pb-3">Structure AIDA Générée</h3>
-                        
-                        <div id="output-container" class="space-y-8">
-                            <p class="text-center text-gray-500 italic py-10">
-                                Le générateur de structure AIDA (Attention, Intérêt, Désir, Action) apparaît ici avec un exemple pré-rempli.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
-    </div>
-
-
-    <!-- ************************************ -->
-    <!-- SECTION 3: GÉNÉRATEUR DE PAGE DE VENTE -->
-    <!-- ************************************ -->
-
-    <div id="sales-page-generator" class="page-content hidden">
-
-        <!-- Header pour la page du générateur de page de vente -->
-        <header class="bg-white shadow-md">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-                
-                <!-- BOUTON DE RETOUR UTILISANT showPage() -->
-                <button 
-                    class="back-button text-xl font-bold text-green-700 hover:text-green-900 transition duration-150"
-                    onclick="showPage('main-page')" 
-                >
-                    &#8592; Retour à l'accueil
-                </button>
-                
-                <h1 class="text-xl font-semibold text-gray-700 hidden sm:block">
-                    Générateur de Page de Vente (HTML/Tailwind)
-                </h1>
-            </div>
-        </header>
-
-        <!-- Contenu Principal du Générateur de Page de Vente -->
-        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-            
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-extrabold text-gray-900 mb-4">
-                    Générez une Page de Vente Complète
-                </h2>
-                <p class="text-lg text-gray-500 max-w-2xl mx-auto">
-                    Utilisez les mêmes données AIDA pour créer un aperçu de page de vente en HTML (visuel).
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
-
-                <!-- Colonne 1: Formulaire d'Entrée (Inputs) - Réutilise l'ID du formulaire AIDA pour la cohérence -->
-                <div class="lg:col-span-1 bg-white p-6 md:p-8 rounded-2xl shadow-xl form-card h-fit sticky top-20">
-                    <h3 class="text-2xl font-bold text-green-700 mb-6">Contenu de la Page</h3>
-                    
-                    <!-- ATTENTION : Nous réutilisons les mêmes champs de formulaire que le générateur AIDA, mais avec des ID différents pour cette page -->
-                    <form id="sales-page-form" class="space-y-4"> 
-                        
                         <div class="border-l-4 border-indigo-400 pl-3">
-                            <label for="sp_probleme" class="block text-sm font-medium text-gray-700">Le Problème / Titre (Attention)</label>
-                            <textarea id="sp_probleme" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-indigo-500 focus:ring-indigo-500" placeholder="Ex: Votre équipe marketing perd des heures..."></textarea>
+                            <label for="promesse" class="block text-sm font-medium text-gray-700">La Promesse Principale (Résultat)</label>
+                            <textarea id="promesse" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-indigo-500 focus:ring-indigo-500" placeholder="Ex: Transformer 0 abonné en 10 000 leads qualifiés en 90 jours." required></textarea>
                         </div>
 
                         <div class="border-l-4 border-green-400 pl-3">
-                            <label for="sp_benefices" class="block text-sm font-medium text-gray-700">Les Bénéfices (Intérêt)</label>
-                            <textarea id="sp_benefices" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-green-500 focus:ring-green-500" placeholder="Ex: Gagner 10h/semaine, réduire les erreurs de 90%. (Séparez chaque bénéfice par un saut de ligne)"></textarea>
-                        </div>
-
-                        <div class="border-l-4 border-yellow-400 pl-3">
-                            <label for="sp_caracteristiques" class="block text-sm font-medium text-gray-700">Les Caractéristiques (Intérêt / Preuve)</label>
-                            <textarea id="sp_caracteristiques" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-yellow-500 focus:ring-yellow-500" placeholder="Ex: Logiciel basé sur l'IA, interface drag-and-drop, intégration Zapier. (Séparez chaque caractéristique par un saut de ligne)"></textarea>
-                        </div>
-
-                        <div class="border-l-4 border-red-400 pl-3">
-                            <label for="sp_cta" class="block text-sm font-medium text-gray-700">Le Call to Action (Action)</label>
-                            <input type="text" id="sp_cta" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-red-500 focus:ring-red-500" placeholder="Ex: Cliquez ici pour réclamer votre réduction de 20% maintenant." />
+                            <label for="pointDouloureux" class="block text-sm font-medium text-gray-700">Points Douloureux Spécifiques (Blocages)</label>
+                            <textarea id="pointDouloureux" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-green-500 focus:ring-green-500" placeholder="Ex: Peur de la caméra, manque de temps, ne sait pas quel contenu créer."></textarea>
                         </div>
                         
-                        <div class="border-l-4 border-purple-400 pl-3">
-                            <label for="sp_prix" class="block text-sm font-medium text-gray-700">Prix de l'Offre (Optionnel)</label>
-                            <input type="text" id="sp_prix" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-purple-500 focus:ring-purple-500" placeholder="Ex: 497 € (au lieu de 997 €)" />
+                        <div class="border-l-4 border-yellow-400 pl-3">
+                            <label for="prixOffre" class="block text-sm font-medium text-gray-700">Prix et Rareté (Optionnel)</label>
+                            <input type="text" id="prixOffre" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 focus:border-yellow-500 focus:ring-yellow-500" placeholder="Ex: 997€, offre limitée aux 50 premiers." />
                         </div>
 
-                        <button type="submit" id="generate-sales-page-button" class="w-full mt-6 bg-green-600 text-white font-semibold py-3 px-4 rounded-xl shadow-lg hover:bg-green-700 transition duration-300 transform hover:scale-[1.01]">
-                            Générer la Page de Vente
+                        <button type="submit" id="generate-button" class="w-full mt-6 bg-indigo-600 text-white font-semibold py-3 px-4 rounded-xl shadow-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-[1.01] flex items-center justify-center">
+                            <span id="button-text">Générer le Tunnel et la Page de Vente</span>
+                            <svg id="loading-spinner" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
                         </button>
                     </form>
                 </div>
 
-                <!-- Colonne 2 & 3: Affichage de la Page de Vente (Output) -->
-                <div class="lg:col-span-2">
-                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl form-card">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-6 border-b pb-3">Aperçu de la Page de Vente (HTML)</h3>
+                <!-- Colonne 2 & 3 & 4: Affichage des Résultats - Prend 3/4 -->
+                <div class="lg:col-span-3"> 
+                    
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 border-b pb-3">Résultats Générés</h3>
+                    
+                    <!-- MODIFICATION ICI : UTILISATION DE grid-cols-1 et gap pour l'empilement vertical -->
+                    <div class="grid grid-cols-1 gap-6 grid-output"> 
                         
-                        <div id="sales-page-preview" class="rounded-lg">
-                            <div class="text-center text-gray-500 italic py-10">
-                                Remplissez le formulaire à gauche et cliquez sur "Générer la Page de Vente" pour voir l'aperçu HTML de votre page de vente ici.
+                        <!-- Zone 1: Output AIDA -->
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl form-card">
+                            <h4 class="text-xl font-bold text-gray-700 mb-4">Structure AIDA (Textes Marketing)</h4>
+                            <div id="output-container" class="space-y-8 min-h-[300px] flex items-center justify-center">
+                                <p class="text-center text-gray-500 italic py-10">
+                                    Remplissez le formulaire à gauche et cliquez sur "Générer" pour obtenir un contenu marketing complet.
+                                </p>
                             </div>
                         </div>
+
+                        <!-- Zone 2: Output Page de Vente HTML (MAINTENANT EN DESSOUS) -->
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl form-card">
+                            <h4 class="text-xl font-bold text-gray-700 mb-4">Aperçu Page de Vente (HTML)</h4>
+                            <!-- L'ID sales-page-preview est stylisé pour être centré avec max-width: 650px -->
+                            <div id="sales-page-preview" class="rounded-lg">
+                                <div class="text-center text-gray-500 italic py-10">
+                                    Le prévisualiseur de Page de Vente s'affichera ici après la génération.
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
         </main>
     </div>
 
+    <!-- Les sections MODALE de capture et MESSAGE BOX restent identiques pour la gestion de l'accès -->
+    <!-- ************************************ -->
+    <!-- MODALE DE CAPTURE (HAUTE VALEUR) -->
+    <!-- ************************************ -->
+    
+    <div id="emailModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center hidden opacity-0">
+        
+        <div class="modal-content relative bg-white rounded-3xl shadow-2xl p-6 md:p-10 w-11/12 max-w-lg mx-auto transform transition-all duration-300">
+            
+            <!-- Bouton de Fermeture -->
+            <button id="closeModalBtn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 transition duration-150" onclick="closeModal()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div class="text-center">
+                
+                <!-- Visuel d'Appât (Lead Magnet) -->
+                <div class="flex justify-center mb-6">
+                    
+                </div>
+
+                <!-- Titre de l'Offre (Irrésistible) -->
+                <h2 class="text-3xl font-extrabold text-gray-900 mb-2">
+                    <span class="text-indigo-600 block mt-1">Accès aux Générateurs</span>
+                </h2>
+
+                <!-- Valeur et description claire -->
+                <p class="text-gray-600 mb-6 text-lg">
+                    Ceci est une ressource premium et la clé pour déverrouiller immédiatement les deux générateurs (AIDA et Page de Vente). Recevez le Guide Exclusif et commencez à construire votre tunnel !
+                </p>
+
+                <!-- Formulaire de Capture -->
+                <form id="emailForm" class="space-y-4">
+                    <input type="email" id="emailInput" placeholder="Votre meilleure adresse email ici..." 
+                           required 
+                           class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 shadow-md transition duration-200"
+                           aria-label="Adresse email">
+                    
+                    <button type="submit" class="w-full bg-yellow-400 hover:bg-yellow-500 text-indigo-900 font-extrabold py-3 px-6 rounded-xl shadow-lg transition duration-300 transform hover:scale-105 flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        J'active l'Accès + Je reçois mon Guide !
+                    </button>
+                </form>
+
+                <!-- Message de Confidentialité (Crucial pour la confiance) -->
+                <p class="text-xs text-gray-500 mt-4">
+                    Pas de spam. Accès immédiat aux outils après l'inscription.
+                </p>
+                
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Conteneur de message de succès/erreur (Remplace access-message) -->
+    <div id="messageBox" class="fixed bottom-4 right-4 p-4 rounded-xl shadow-xl text-white font-semibold transition-transform duration-500 transform translate-x-full z-50" style="min-width: 300px;">
+        <!-- Le message s'affichera ici -->
+    </div>
 
     <!-- JavaScript Global et Logique des Générateurs -->
     <script>
         // DONNÉES D'EXEMPLE POUR LA SIMULATION (Masterclass)
         const exampleData = {
-            probleme: "Votre équipe marketing perd-elle des heures chaque semaine à gérer des feuilles de calcul et des campagnes manuellement ?",
-            benefices: "Économisez 8 heures de travail par semaine\nRéduisez les erreurs de 95%\nAugmentez votre taux de conversion de 15%.",
-            caracteristiques: "Plateforme de Marketing Automation basée sur l'IA\nSegmentation automatique des listes\nTableau de bord de performance en temps réel.",
-            besoinUrgent: "L'offre de lancement avec 50% de réduction se termine dans 72 heures. Les premiers inscrits reçoivent une heure de coaching gratuit.",
-            ameliorationVie: "Plus de stress lié aux tâches répétitives ! Concentrez-vous sur la stratégie, gagnez en reconnaissance, et quittez le bureau à l'heure.",
-            cta: "Cliquez ici pour obtenir votre démo gratuite et débloquer la réduction de 50% avant qu'il ne soit trop tard !",
-            prix: "497 € (au lieu de 997 €)", // Prix ajouté pour la page de vente
+            cible: "Formateurs en ligne débutants ou experts", 
+            problemeGeneral: "Ils n'arrivent pas à générer des leads qualifiés via YouTube", 
+            offreTitre: "Masterclass YouTube pour Formateurs",
+            promesse: "Transformer 0 abonné en 10 000 leads qualifiés en 90 jours.",
+            pointDouloureux: "Peur de la caméra, manque de temps, ne sait pas quel contenu créer.",
+            prixOffre: "997 €, offre limitée aux 50 premiers.",
         };
+
+        // ******************************************************************
+        // LOGIQUE D'ACCÈS (MODALE HAUTE CONVERSION) - LOGIQUE INCHANGÉE
+        // ******************************************************************
+
+        const emailModal = document.getElementById('emailModal');
+        const emailInput = document.getElementById('emailInput');
+        const emailForm = document.getElementById('emailForm');
+        const messageBox = document.getElementById('messageBox');
+        
+        function checkUnlockStatus() {
+            // Vérifie si le drapeau d'accès aux outils est défini dans sessionStorage
+            return sessionStorage.getItem('toolsUnlocked') === 'true';
+        }
+
+        function setAttemptedGenerator(generatorId) {
+            // Stocke quel générateur l'utilisateur a tenté d'ouvrir en dernier
+            sessionStorage.setItem('lastAttemptedGenerator', generatorId);
+        }
+        
+        // Fonction pour afficher le message (simule un feedback sans utiliser d'alerte)
+        function showMessage(message, type = 'success') {
+            if (type === 'success') {
+                messageBox.className = 'fixed bottom-4 right-4 p-4 rounded-xl shadow-xl text-white font-semibold transition-transform duration-500 bg-green-500 z-50';
+            } else if (type === 'error') {
+                messageBox.className = 'fixed bottom-4 right-4 p-4 rounded-xl shadow-xl text-white font-semibold transition-transform duration-500 bg-red-600 z-50';
+            } else if (type === 'info') {
+                 messageBox.className = 'fixed bottom-4 right-4 p-4 rounded-xl shadow-xl text-white font-semibold transition-transform duration-500 bg-blue-600 z-50';
+            }
+
+            messageBox.textContent = message;
+            messageBox.classList.remove('translate-x-full'); // Affichage
+            
+            // Masquage automatique après 4 secondes
+            setTimeout(() => {
+                messageBox.classList.add('translate-x-full');
+            }, 4000);
+        }
+
+        // Fonction pour ouvrir la modale
+        function openModal() {
+            emailModal.classList.remove('hidden');
+            setTimeout(() => {
+                emailModal.classList.remove('opacity-0');
+            }, 10);
+        }
+
+        // Fonction pour fermer la modale
+        function closeModal() {
+            emailModal.classList.add('opacity-0');
+            setTimeout(() => {
+                emailModal.classList.add('hidden');
+            }, 300);
+        }
+
 
         // Fonction pour gérer l'affichage des pages (la solution au problème de navigation)
         function showPage(pageId, loadExample = false) {
+            const isGenerator = (pageId === 'generator-tool'); // Seule page génératrice maintenant
+            const isUnlocked = checkUnlockStatus();
+
+            if (isGenerator && !isUnlocked) {
+                // Règle d'accès : Si c'est un générateur et que l'utilisateur n'est pas déverrouillé
+                
+                // Assure que l'on est sur la page principale pour contexte
+                document.getElementById('main-page').classList.remove('hidden');
+                document.getElementById('generator-tool').classList.add('hidden');
+                
+                // Ouvre la modale de haute conversion
+                openModal();
+
+                // Affiche un message d'alerte (sans utiliser alert()) via la messageBox
+                showMessage("Accès restreint : Veuillez débloquer les outils en vous inscrivant.", 'error');
+
+                return; // Stoppe l'accès au générateur
+            }
+
+            // Logique de changement de page normale
             document.getElementById('main-page').classList.add('hidden');
             document.getElementById('generator-tool').classList.add('hidden');
-            document.getElementById('sales-page-generator').classList.add('hidden'); // Masquer le nouveau générateur
             
             document.getElementById(pageId).classList.remove('hidden');
             window.scrollTo(0, 0); // Revenir en haut de la page lors du changement de vue
 
-            // Si on va sur l'un des générateurs, on remplit l'exemple
+            // Chargement des exemples si demandé
             if (pageId === 'generator-tool' && loadExample) {
                 fillAidaExample();
-            } else if (pageId === 'sales-page-generator' && loadExample) {
-                fillSalesPageExample();
+            }
+        }
+
+        // 3. Fermer la modale en cliquant sur l'arrière-plan
+        emailModal.addEventListener('click', (e) => {
+            if (e.target === emailModal) {
+                closeModal();
+            }
+        });
+
+        // 4. Gestion de la soumission du formulaire de la modale
+        emailForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = emailInput.value.trim();
+            const lastAttempted = sessionStorage.getItem('lastAttemptedGenerator') || 'generator-tool';
+
+            if (email) {
+                // Ici, vous intégreriez la logique pour envoyer l'email à votre service marketing
+                
+                // SIMULATION D'ENVOI RÉUSSI
+                sessionStorage.setItem('toolsUnlocked', 'true');
+                console.log(`Email capturé et accès débloqué: ${email}`);
+                
+                // Feedback à l'utilisateur
+                showMessage(`Merci ! Accès débloqué. Le Guide a été envoyé à : ${email}`, 'success');
+                
+                // Fermeture de la modale
+                closeModal();
+                
+                // Redirection vers l'outil
+                setTimeout(() => {
+                    showPage(lastAttempted, true);
+                }, 1500);
+
+            } else {
+                showMessage("Veuillez entrer une adresse email valide.", 'error');
+            }
+        });
+        
+        // ******************************************************************
+        // LOGIQUE GÉNÉRATEUR FUSIONNÉ (AIDA + Page de Vente)
+        // ******************************************************************
+
+        // Mettre à jour les champs du formulaire AIDA avec les données d'exemple
+        function fillAidaExample() {
+            // Mise à jour des nouveaux champs
+            document.getElementById('cible').value = exampleData.cible;
+            document.getElementById('problemeGeneral').value = exampleData.problemeGeneral;
+            
+            document.getElementById('offreTitre').value = exampleData.offreTitre;
+            document.getElementById('promesse').value = exampleData.promesse;
+            document.getElementById('pointDouloureux').value = exampleData.pointDouloureux;
+            document.getElementById('prixOffre').value = exampleData.prixOffre;
+            
+            // Message d'instruction (pas de génération API automatique avec l'exemple)
+            const aidaContainer = document.getElementById('output-container');
+            aidaContainer.innerHTML = `
+                <p class="text-center text-gray-500 italic py-10">
+                    Cliquez sur le bouton bleu pour générer ce contenu via l'IA.
+                </p>
+            `;
+
+            const salesPageContainer = document.getElementById('sales-page-preview');
+            salesPageContainer.innerHTML = `
+                <div class="text-center text-gray-500 italic py-10">
+                    Le prévisualiseur de Page de Vente s'affichera ici après la génération.
+                </div>
+            `;
+        }
+        
+        // Fonction pour gérer l'état de chargement
+        function setLoading(isLoading, type = 'aida') {
+            
+            // Gestion du chargement AIDA
+            const aidaButton = document.getElementById('generate-button');
+            const aidaButtonText = document.getElementById('button-text');
+            const aidaSpinner = document.getElementById('loading-spinner');
+            const aidaContainer = document.getElementById('output-container');
+            const salesPageContainer = document.getElementById('sales-page-preview');
+            
+            // Gestion du chargement Brainstorm
+            const brainstormButton = document.getElementById('brainstorm-button');
+            const brainstormButtonText = document.getElementById('brainstorm-button-text');
+            const brainstormSpinner = document.getElementById('brainstorm-loading-spinner');
+            const targetInput = document.getElementById('brainstorm-target');
+
+            if (type === 'aida') {
+                aidaButton.disabled = isLoading;
+                if (isLoading) {
+                    aidaButtonText.textContent = 'Génération en cours...';
+                    aidaSpinner.classList.remove('hidden');
+                    aidaButton.classList.add('opacity-75', 'cursor-not-allowed');
+                    
+                    // Affichage du chargement AIDA
+                    aidaContainer.innerHTML = `
+                        <div class="flex flex-col items-center py-10">
+                            <svg class="animate-spin h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <p class="mt-4 text-indigo-600 font-medium">L'IA rédige votre tunnel AIDA...</p>
+                        </div>
+                    `;
+                    // Affichage du chargement Page de Vente
+                     salesPageContainer.innerHTML = `
+                        <div class="flex flex-col items-center py-10">
+                            <svg class="animate-spin h-8 w-8 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <p class="mt-4 text-green-600 font-medium">Création de l'aperçu HTML...</p>
+                        </div>
+                    `;
+
+                } else {
+                    aidaButtonText.textContent = 'Générer le Tunnel et la Page de Vente';
+                    aidaSpinner.classList.add('hidden');
+                    aidaButton.classList.remove('opacity-75', 'cursor-not-allowed');
+                }
+            } else if (type === 'brainstorm') {
+                brainstormButton.disabled = isLoading;
+                targetInput.disabled = isLoading;
+                if (isLoading) {
+                    brainstormButtonText.textContent = 'Brainstorming en cours...';
+                    brainstormSpinner.classList.remove('hidden');
+                    brainstormButton.classList.add('opacity-75', 'cursor-not-allowed');
+                } else {
+                    // FIX: Changement des apostrophes pour éviter le SyntaxError
+                    brainstormButtonText.textContent = "Générer l'Offre de Base (Titre, Promesse, Douleur)";
+                    brainstormSpinner.classList.add('hidden');
+                    brainstormButton.classList.remove('opacity-75', 'cursor-not-allowed');
+                }
             }
         }
         
         // ******************************************************************
-        // LOGIQUE COMMUNE POUR LE GÉNÉRATEUR AIDA (Structure de Tunnel)
+        // NOUVELLE FONCTION: BRAINSTORMING DE L'OFFRE (LOGIQUE INCHANGÉE)
         // ******************************************************************
 
-        function fillAidaExample() {
-            document.getElementById('probleme').value = exampleData.probleme;
-            document.getElementById('benefices').value = exampleData.benefices;
-            document.getElementById('caracteristiques').value = exampleData.caracteristiques;
-            document.getElementById('besoinUrgent').value = exampleData.besoinUrgent;
-            document.getElementById('ameliorationVie').value = exampleData.ameliorationVie;
-            document.getElementById('cta').value = exampleData.cta;
+        async function brainstormOffer(e) {
+            e.preventDefault();
+            const targetDescription = document.getElementById('brainstorm-target').value.trim();
+            const errorElement = document.getElementById('brainstorm-error-message');
             
-            // Générer immédiatement l'affichage pour voir le résultat
-            generateTunnel({
-                probleme: exampleData.probleme,
-                benefices: exampleData.benefices,
-                caracteristiques: exampleData.caracteristiques,
-                besoinUrgent: exampleData.besoinUrgent,
-                ameliorationVie: exampleData.ameliorationVie,
-                cta: exampleData.cta,
-            }); 
+            errorElement.classList.add('hidden');
+
+            if (!targetDescription) {
+                errorElement.classList.remove('hidden');
+                return;
+            }
+
+            setLoading(true, 'brainstorm');
+
+            const systemPrompt = `
+                Tu es un stratège de marché et un copywriter spécialisé pour les formateurs en ligne.
+                Ton rôle est d'analyser la cible et son problème pour proposer une offre de formation percutante.
+                
+                Le contenu doit être court, ultra-spécifique et prêt à être utilisé dans le formulaire AIDA.
+                
+                Format de sortie OBLIGATOIRE : Retourne UN SEUL bloc de JSON valide. Ne mets AUCUN texte ou commentaire avant ou après le JSON.
+            `;
+            
+            const userQuery = `
+                Génère les éléments d'offre de formation basés sur cette cible et ce problème : "${targetDescription}".
+                
+                Structure JSON demandée :
+                {
+                  "cible": "L'audience cible basée sur la description fournie.",
+                  "problemeGeneral": "Le problème général que cette cible essaie de résoudre ou le manque qu'elle ressent.",
+                  "titre": "Un titre accrocheur pour la formation (Ex: Masterclass, Programme, Bootcamp).",
+                  "promesse": "La promesse principale et le résultat quantifiable que le client obtiendra.",
+                  "pointDouloureux": "Le problème actuel le plus urgent de cette cible, formulé comme une liste d'éléments séparés par des virgules."
+                }
+            `;
+            
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            cible: { type: "STRING" },
+                            problemeGeneral: { type: "STRING" },
+                            titre: { type: "STRING" },
+                            promesse: { type: "STRING" },
+                            pointDouloureux: { type: "STRING" }
+                        },
+                        propertyOrdering: ["cible", "problemeGeneral", "titre", "promesse", "pointDouloureux"]
+                    }
+                }
+            };
+
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            try {
+                const maxRetries = 5;
+                let response = null;
+                let delay = 1000;
+
+                for (let i = 0; i < maxRetries; i++) {
+                    try {
+                        response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (response.ok) break;
+
+                    } catch (fetchError) {
+                        console.warn(`Tentative ${i + 1} échouée (Brainstorm). Nouvelle tentative dans ${delay}ms.`, fetchError);
+                    }
+
+                    if (i < maxRetries - 1) {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2;
+                    } else {
+                         throw new Error("L'API a échoué après plusieurs tentatives pour le brainstorming.");
+                    }
+                }
+
+                if (!response || !response.ok) {
+                    throw new Error("Erreur de l'API. Impossible d'obtenir une réponse structurée pour le brainstorming.");
+                }
+
+                const result = await response.json();
+                const rawJson = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (!rawJson) {
+                    throw new Error("Réponse de l'IA vide ou mal structurée (Brainstorm).");
+                }
+
+                const offerData = JSON.parse(rawJson);
+                
+                // Remplir les champs du formulaire AIDA avec les données générées
+                document.getElementById('cible').value = offerData.cible || ''; 
+                document.getElementById('problemeGeneral').value = offerData.problemeGeneral || ''; 
+                document.getElementById('offreTitre').value = offerData.titre || '';
+                document.getElementById('promesse').value = offerData.promesse || '';
+                // Remplacer les virgules par des sauts de ligne pour l'affichage dans la textarea
+                document.getElementById('pointDouloureux').value = offerData.pointDouloureux ? offerData.pointDouloureux.replace(/,\s*/g, '\n') : '';
+
+                showMessage("Brainstorming terminé ! Les champs de l'offre ont été remplis.", 'success');
+                
+                // Réinitialiser le conteneur de sortie
+                document.getElementById('output-container').innerHTML = `
+                    <div class="p-4 bg-blue-100 border-l-4 border-blue-500 text-blue-700 rounded-lg">
+                        <p class="font-bold">Offre Générée !</p>
+                        <p>Vérifiez les champs du formulaire, ajustez si nécessaire, et cliquez sur le bouton bleu "Générer" pour passer à l'étape suivante (AIDA + HTML).</p>
+                    </div>
+                `;
+                document.getElementById('sales-page-preview').innerHTML = `
+                    <div class="p-4 bg-blue-100 border-l-4 border-blue-500 text-blue-700 rounded-lg">
+                        <p class="font-bold">Prêt pour la génération complète.</p>
+                        <p>Le prévisualiseur s'affichera ici après la génération complète.</p>
+                    </div>
+                `;
+
+
+            } catch (error) {
+                console.error("Erreur lors du brainstorming de l'offre :", error);
+                showMessage("Erreur : Impossible de générer l'offre. Réessayez.", 'error');
+                
+                document.getElementById('output-container').innerHTML = `
+                    <div class="p-4 bg-red-100 border-l-4 border-red-500 text-red-700 rounded-lg">
+                        <p class="font-bold">Erreur de Brainstorming :</p>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+                 document.getElementById('sales-page-preview').innerHTML = `
+                    <div class="text-center text-gray-500 italic py-10">
+                        Erreur lors du brainstorming.
+                    </div>
+                `;
+            } finally {
+                setLoading(false, 'brainstorm');
+            }
         }
 
-        // Fonction réutilisable pour générer et afficher le contenu du tunnel AIDA
-        function generateTunnel(data) {
+
+        // Fonction principale pour appeler l'API Gemini et générer le contenu AIDA
+        async function generateAidaContent(cible, problemeGeneral, offreTitre, promesse, pointDouloureux, prixOffre) {
+            setLoading(true, 'aida');
+
+            // Instructions claires pour le modèle (System Instruction)
+            const systemPrompt = `
+                Tu es un expert en copywriting et un stratège de tunnel de vente. 
+                Ton rôle est de créer un contenu persuasif et structuré pour la structure AIDA (Attention, Intérêt, Désir, Action)
+                ET de dériver les éléments clairs pour la page de vente HTML.
+                
+                Le contenu doit être court, percutant, prêt à l'emploi et surtout, il doit ABSOLUMENT utiliser le vocabulaire de la cible
+                et se concentrer sur la résolution de leur PROBLÈME SPÉCIFIQUE.
+                
+                Format de sortie OBLIGATOIRE : Retourne UN SEUL bloc de JSON valide qui contient les quatre étapes AIDA ET la structure de la page de vente. Ne mets AUCUN texte ou commentaire avant ou après le JSON.
+            `;
+            
+            // Requête spécifique de l'utilisateur (User Query)
+            const userQuery = `
+                Génère le contenu AIDA et les listes de la page de vente. Le TON doit parler directement à l'AUDIENCE CIBLE et se focaliser sur leur PROBLÈME PRINCIPAL.
+
+                - AUDIENCE CIBLE (Très Important) : ${cible}
+                - PROBLÈME PRINCIPAL (Très Important) : ${problemeGeneral}
+                - Titre de l'Offre : ${offreTitre}
+                - Promesse de Résultat : ${promesse}
+                - Points Douloureux Spécifiques de la Cible : ${pointDouloureux}
+                - Prix et Rareté : ${prixOffre}
+
+                Structure JSON demandée :
+                {
+                  "aida": {
+                    "attention": "Un titre ou une accroche ultra-spécifique pour capter l'attention sur le point douloureux et le problème général.",
+                    "interet": "Une brève explication des bénéfices de la solution (ce qu'ils vont apprendre) et de la pertinence de l'offre pour la cible.",
+                    "desir": "Un paragraphe qui amplifie la vision du succès et crée une urgence ou un manque basé sur le prix ou la rareté.",
+                    "action": "Un Call-To-Action (CTA) direct et motivant pour la conversion."
+                  },
+                  "salesPage": {
+                    "titre_probleme": "Une accroche puissante pour le titre de la page de vente qui nomme le problème de la cible (Attention).",
+                    "sous_titre_cible": "Un sous-titre qui confirme à la cible qu'elle est au bon endroit, en mentionnant leur rôle/statut. (Ex: 'Pour les [cible] qui en ont marre de [douleur]').",
+                    "benefices": ["Liste de 3 à 5 bénéfices clés basés sur la Promesse (Interet)."],
+                    "caracteristiques": ["Liste de 3 à 5 caractéristiques/modules du produit pour prouver la valeur (Interet/Preuve)."],
+                    "cta_final": "Le Call to Action final pour le bouton d'achat.",
+                    "prix_affichage": "Formatage du prix pour affichage (Ex: ${prixOffre} OU Offre spéciale : X au lieu de Y)."
+                  }
+                }
+            `;
+            
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            aida: {
+                                type: "OBJECT",
+                                properties: {
+                                    attention: { type: "STRING" },
+                                    interet: { type: "STRING" },
+                                    desir: { type: "STRING" },
+                                    action: { type: "STRING" }
+                                }
+                            },
+                            salesPage: {
+                                type: "OBJECT",
+                                properties: {
+                                    titre_probleme: { type: "STRING" },
+                                    sous_titre_cible: { type: "STRING" }, 
+                                    benefices: { type: "ARRAY", items: { type: "STRING" } },
+                                    caracteristiques: { type: "ARRAY", items: { type: "STRING" } },
+                                    cta_final: { type: "STRING" },
+                                    prix_affichage: { type: "STRING" }
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            try {
+                // Utilisation d'une boucle de re-tentative pour l'API (Exponential Backoff)
+                const maxRetries = 5;
+                let response = null;
+                let delay = 1000;
+
+                for (let i = 0; i < maxRetries; i++) {
+                    try {
+                        response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (response.ok) {
+                            break; // Succès, sortir de la boucle
+                        }
+
+                    } catch (fetchError) {
+                        console.warn(`Tentative ${i + 1} échouée. Nouvelle tentative dans ${delay}ms.`, fetchError);
+                    }
+
+                    // Attendre avant la prochaine tentative (avec délai croissant)
+                    if (i < maxRetries - 1) {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2;
+                    } else {
+                         throw new Error("L'API a échoué après plusieurs tentatives.");
+                    }
+                }
+
+                if (!response || !response.ok) {
+                    throw new Error("Erreur de l'API. Impossible d'obtenir une réponse structurée.");
+                }
+
+                const result = await response.json();
+                
+                const candidate = result.candidates?.[0];
+                const rawJson = candidate?.content?.parts?.[0]?.text;
+
+                if (!rawJson) {
+                    throw new Error("Réponse de l'IA vide ou mal structurée.");
+                }
+
+                // Parser le JSON
+                const fullContent = JSON.parse(rawJson);
+                
+                // Afficher le contenu AIDA
+                renderAidaOutput(fullContent.aida);
+
+                // Afficher la Page de Vente HTML (la partie fusionnée!)
+                generateSalesPage(fullContent.salesPage);
+
+            } catch (error) {
+                console.error("Erreur lors de la génération du contenu AIDA :", error);
+                showMessage("Erreur de génération. Vérifiez vos entrées ou réessayez.", 'error');
+                
+                // Afficher un message d'erreur dans les deux conteneurs
+                const errorMessageHtml = `
+                    <div class="p-4 bg-red-100 border-l-4 border-red-500 text-red-700 rounded-lg">
+                        <p class="font-bold">Erreur de l'IA :</p>
+                        <p>${error.message}</p>
+                        <p class="text-sm mt-2">Veuillez rafraîchir ou vérifier les champs obligatoires.</p>
+                    </div>
+                `;
+                document.getElementById('output-container').innerHTML = errorMessageHtml;
+                document.getElementById('sales-page-preview').innerHTML = errorMessageHtml;
+
+            } finally {
+                setLoading(false, 'aida');
+            }
+        }
+
+        // Fonction pour afficher le contenu AIDA généré
+        function renderAidaOutput(data) {
             const outputContainer = document.getElementById('output-container');
             
             outputContainer.innerHTML = `
                 <div class="space-y-6">
-                    <!-- Étape 1: CONSCIENCE (ATTENTION) -->
+                    <!-- Étape 1: ATTENTION -->
                     <div class="border-l-4 border-indigo-600 pl-4 py-2 bg-indigo-50 rounded-lg">
-                        <h4 class="text-xl font-extrabold text-indigo-700 mb-2">1. CONSCIENCE (Attention)</h4>
-                        <p class="text-gray-700 font-semibold">Le Problème :</p>
-                        <p class="text-gray-600 italic">${data.probleme || 'Non spécifié.'}</p>
+                        <h4 class="text-xl font-extrabold text-indigo-700 mb-2">1. ATTENTION (Accroche Publicitaire)</h4>
+                        <p class="text-gray-600 font-medium">${data.attention || 'Non généré.'}</p>
                         <p class="text-sm mt-3 text-indigo-500">
-                            💡 Objectif : Interpeller le prospect. Utilisez un titre choc ou une statistique pertinente.
+                            💡 Utilisation : Pub Facebook, Ligne d'objet Email, Titre de Page de Vente.
                         </p>
                     </div>
 
-                    <!-- Étape 2: INTÉRÊT (INTEREST) -->
+                    <!-- Étape 2: INTÉRÊT -->
                     <div class="border-l-4 border-green-600 pl-4 py-2 bg-green-50 rounded-lg">
-                        <h4 class="text-xl font-extrabold text-green-700 mb-2">2. INTÉRÊT (Interest)</h4>
-                        <p class="text-gray-700 font-semibold">Les Bénéfices Clés :</p>
-                        <p class="text-gray-600 italic">${data.benefices.replace(/\n/g, '<br>') || 'Non spécifié.'}</p>
-                        <p class="text-gray-700 font-semibold mt-3">Les Caractéristiques :</p>
-                        <p class="text-gray-600 italic">${data.caracteristiques.replace(/\n/g, '<br>') || 'Non spécifié.'}</p>
+                        <h4 class="text-xl font-extrabold text-green-700 mb-2">2. INTÉRÊT (Bénéfices & Solution)</h4>
+                        <p class="text-gray-600 font-medium">${data.interet || 'Non généré.'}</p>
                         <p class="text-sm mt-3 text-green-500">
-                            💡 Objectif : Montrer COMMENT votre produit résout le problème (caractéristiques) et POURQUOI cela compte (bénéfices).
+                            💡 Utilisation : Corps d'Email, introduction de Vidéo, section "Ce que vous allez apprendre".
                         </p>
                     </div>
 
-                    <!-- Étape 3: DÉSIR (DESIRE) -->
+                    <!-- Étape 3: DÉSIR -->
                     <div class="border-l-4 border-yellow-600 pl-4 py-2 bg-yellow-50 rounded-lg">
-                        <h4 class="text-xl font-extrabold text-yellow-700 mb-2">3. DÉSIR (Desire)</h4>
-                        <p class="text-gray-700 font-semibold">L'Amélioration de la Vie :</p>
-                        <p class="text-gray-600 italic">${data.ameliorationVie || 'Non spécifié.'}</p>
-                        <p class="text-gray-700 font-semibold mt-3">Le Facteur Urgent / Rareté :</p>
-                        <p class="text-gray-600 italic">${data.besoinUrgent || 'Non spécifié.'}</p>
+                        <h4 class="text-xl font-extrabold text-yellow-700 mb-2">3. DÉSIR (Vision du Succès & Urgence)</h4>
+                        <p class="text-gray-600 font-medium">${data.desir || 'Non généré.'}</p>
                         <p class="text-sm mt-3 text-yellow-500">
-                            💡 Objectif : Vendre la vision future (l'amélioration de la vie) et ajouter de la pression positive (rareté/urgence).
+                            💡 Utilisation : Section "Imaginez..." sur la page de vente, relance émotionnelle par email.
                         </p>
                     </div>
 
-                    <!-- Étape 4: ACTION (ACTION) -->
+                    <!-- Étape 4: ACTION -->
                     <div class="border-l-4 border-red-600 pl-4 py-2 bg-red-50 rounded-lg">
-                        <h4 class="text-xl font-extrabold text-red-700 mb-2">4. ACTION (Action)</h4>
-                        <p class="text-gray-700 font-semibold">Le Call to Action :</p>
-                        <p class="text-gray-600 italic">${data.cta || 'Non spécifié.'}</p>
+                        <h4 class="text-xl font-extrabold text-red-700 mb-2">4. ACTION (Call to Action final)</h4>
+                        <p class="text-gray-600 font-medium">${data.action || 'Non généré.'}</p>
                         <p class="text-sm mt-3 text-red-500">
-                            💡 Objectif : Être ultra-spécifique. Utilisez des verbes d'action et rappelez l'urgence/le bénéfice.
+                            💡 Utilisation : Bouton principal de la page, pied de page d'email, fin de script vidéo.
                         </p>
                     </div>
                 </div>
             `;
         }
 
-        // Listener pour le formulaire AIDA
-        document.getElementById('aida-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const data = {
-                probleme: document.getElementById('probleme').value,
-                benefices: document.getElementById('benefices').value,
-                caracteristiques: document.getElementById('caracteristiques').value,
-                besoinUrgent: document.getElementById('besoinUrgent').value,
-                ameliorationVie: document.getElementById('ameliorationVie').value,
-                cta: document.getElementById('cta').value,
-            };
-            generateTunnel(data);
-        });
-
-        // ******************************************************************
-        // LOGIQUE POUR LE GÉNÉRATEUR DE PAGE DE VENTE (Visualisation HTML)
-        // ******************************************************************
-
-        // Fonction pour remplir le formulaire de page de vente avec l'exemple
-        function fillSalesPageExample() {
-            document.getElementById('sp_probleme').value = exampleData.probleme;
-            document.getElementById('sp_benefices').value = exampleData.benefices;
-            document.getElementById('sp_caracteristiques').value = exampleData.caracteristiques;
-            document.getElementById('sp_cta').value = exampleData.cta;
-            document.getElementById('sp_prix').value = exampleData.prix;
-
-            // Générer immédiatement l'affichage pour voir le résultat
-            generateSalesPage({
-                probleme: exampleData.probleme,
-                benefices: exampleData.benefices,
-                caracteristiques: exampleData.caracteristiques,
-                cta: exampleData.cta,
-                prix: exampleData.prix
-            });
-        }
-
-        // Fonction pour générer la page de vente HTML
+        // Fonction pour générer la page de vente HTML (MAINTENANT ALIMENTÉE PAR L'OUTPUT IA DIRECT)
         function generateSalesPage(data) {
             const previewContainer = document.getElementById('sales-page-preview');
             
-            // Séparer les entrées multilignes en listes pour une meilleure présentation
-            const beneficesList = data.benefices.split(/[\r\n]+/).filter(line => line.trim() !== '');
-            const caracteristiquesList = data.caracteristiques.split(/[\r\n]+/).filter(line => line.trim() !== '');
+            // Les bénéfices et caractéristiques sont déjà des tableaux (listes)
+            const beneficesList = data.benefices || [];
+            const caracteristiquesList = data.caracteristiques || [];
 
             const salesPageHtml = `
+                <!-- Note: Ce contenu est centré et limité à 650px par le CSS #sales-page-preview pour simuler une page de vente moderne optimisée pour le mobile. -->
                 <div class="p-6 md:p-10 space-y-10">
                     <!-- TITRE D'ACCROCHE (ATTENTION) -->
                     <section class="text-center space-y-4">
                         <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">
-                            ${data.probleme || 'DÉCOUVREZ COMMENT... (Titre Manquant)'}
+                            ${data.titre_probleme || 'DÉCOUVREZ COMMENT... (Titre Manquant)'}
                         </h1>
-                        <p class="text-xl text-green-600 font-bold max-w-4xl mx-auto">
-                            La seule solution pour ${beneficesList.length > 0 ? beneficesList[0] : 'atteindre vos objectifs rapidement et sans effort.'}
+                        <!-- SOUS-TITRE SPÉCIFIQUE À LA CIBLE -->
+                        <p class="text-xl text-purple-600 font-bold max-w-4xl mx-auto">
+                            ${data.sous_titre_cible || 'Nous avons la solution que vous attendiez pour vos résultats !'}
                         </p>
+                        <!-- FIN DU SOUS-TITRE -->
+                        
                         <button class="bg-red-600 text-white font-extrabold py-4 px-10 rounded-xl shadow-2xl hover:bg-red-700 transition duration-300 transform hover:scale-105 mt-6">
-                            ${data.cta || 'PASSER À L\'ACTION MAINTENANT'}
+                            ${data.cta_final || 'PASSER À L\'ACTION MAINTENANT'}
                         </button>
-                        <p class="text-sm text-gray-500 mt-2">${data.prix ? `Offre spéciale : ${data.prix}` : ''}</p>
+                        <p class="text-sm text-gray-500 mt-2">${data.prix_affichage || ''}</p>
                     </section>
 
                     <!-- BÉNÉFICES (INTÉRÊT) -->
                     <hr class="border-indigo-100">
                     <section class="space-y-6">
                         <h2 class="text-3xl font-bold text-indigo-700 text-center">Ce que vous allez concrètement obtenir :</h2>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            ${beneficesList.map(b => `
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${beneficesList.slice(0, 3).map(b => `
                                 <div class="flex items-start space-x-3 p-4 bg-indigo-50 rounded-xl border-l-4 border-indigo-500">
                                     <svg class="w-6 h-6 text-indigo-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                                    <p class="text-gray-700 font-medium">${b.trim()}</p>
+                                    <p class="text-gray-700 font-medium">${b}</p>
                                 </div>
                             `).join('')}
                         </div>
@@ -551,7 +1043,7 @@
                             ${caracteristiquesList.map(c => `
                                 <li class="flex items-center space-x-3 p-3 bg-white border-b border-green-200 rounded-md shadow-sm">
                                     <span class="text-2xl text-green-500 font-extrabold pr-2">&#10003;</span>
-                                    <p class="text-gray-700">${c.trim()}</p>
+                                    <p class="text-gray-700">${c}</p>
                                 </li>
                             `).join('')}
                         </ul>
@@ -561,11 +1053,11 @@
                     <hr class="border-red-100">
                     <section class="bg-red-50 p-8 rounded-xl text-center space-y-4 border-2 border-red-300">
                         <h3 class="text-3xl font-extrabold text-red-700">Prêt à Transformer Vos Résultats ?</h3>
-                        <p class="text-xl text-gray-700 font-medium">Ne manquez pas cette chance unique : ${data.cta || 'Cliquez ci-dessous !'}</p>
+                        <p class="text-xl text-gray-700 font-medium">Ne manquez pas cette chance unique : ${data.cta_final || 'Cliquez ci-dessous !'}</p>
                         <button class="bg-red-600 text-white font-extrabold py-4 px-10 rounded-xl shadow-2xl hover:bg-red-700 transition duration-300 transform hover:scale-105">
-                            ${data.cta || 'JE COMMENCE MAINTENANT'}
+                            ${data.cta_final || 'JE COMMENCE MAINTENANT'}
                         </button>
-                        <p class="text-sm text-gray-500 mt-2">${data.prix ? `Prix spécial garanti : ${data.prix}` : 'Offre limitée dans le temps.'}</p>
+                        <p class="text-sm text-gray-500 mt-2">${data.prix_affichage ? `Prix spécial garanti : ${data.prix_affichage}` : 'Offre limitée dans le temps.'}</p>
                     </section>
                 </div>
             `;
@@ -573,29 +1065,32 @@
             previewContainer.innerHTML = salesPageHtml;
         }
 
-        // Listener pour le formulaire de page de vente
-        document.getElementById('sales-page-form').addEventListener('submit', function(e) {
+        // Listener pour le formulaire AIDA (qui appelle l'IA et déclenche la fusion)
+        document.getElementById('aida-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            const data = {
-                probleme: document.getElementById('sp_probleme').value,
-                benefices: document.getElementById('sp_benefices').value,
-                caracteristiques: document.getElementById('sp_caracteristiques').value,
-                cta: document.getElementById('sp_cta').value,
-                prix: document.getElementById('sp_prix').value,
-            };
-            generateSalesPage(data);
-        });
+            
+            // Récupération des données du formulaire
+            const cible = document.getElementById('cible').value;
+            const problemeGeneral = document.getElementById('problemeGeneral').value;
+            const offreTitre = document.getElementById('offreTitre').value;
+            const promesse = document.getElementById('promesse').value;
+            const pointDouloureux = document.getElementById('pointDouloureux').value;
+            const prixOffre = document.getElementById('prixOffre').value;
 
-        // ******************************************************************
-        // LOGIQUE SIMULÉE POUR LE FORMULAIRE DE CAPTURE (Lead Magnet)
-        // La logique JavaScript associée a été retirée car elle n'est plus utilisée.
-        // ******************************************************************
+            // Vérification simple des champs obligatoires (Cible, Problème Général, Titre, Promesse)
+            if (!cible.trim() || !problemeGeneral.trim() || !offreTitre.trim() || !promesse.trim()) {
+                showMessage("Veuillez remplir les champs obligatoires (Cible, Problème Général, Titre, Promesse).", 'error');
+                return;
+            }
+
+            // Appel à la fonction de génération via l'API (qui gère AIDA et Page de Vente)
+            generateAidaContent(cible, problemeGeneral, offreTitre, promesse, pointDouloureux, prixOffre);
+        });
         
         // Initialiser l'affichage sur la page principale au chargement
         window.onload = () => {
-             // S'assurer que les formulaires d'exemple sont remplis et affichés lors du premier passage
+             // Remplir les exemples pour que les générateurs ne soient pas vides une fois débloqués
              fillAidaExample(); 
-             fillSalesPageExample(); 
              showPage('main-page'); // Afficher la page d'accueil en premier
         };
 
